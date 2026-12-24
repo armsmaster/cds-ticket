@@ -1,6 +1,6 @@
 # CDS Desk · развёртывание
 
-Ветка `prod` содержит конфигурацию запуска. Образы приложения версии 1.0.0 рассчитаны на Linux x86-64. Нужны Docker Engine и Docker Compose v2. Исходный код, тесты и описание полей доступны в [main](https://github.com/armsmaster/cds-ticket/tree/main).
+Ветка `prod` содержит конфигурацию запуска. Образы приложения версии 1.0.1 рассчитаны на Linux x86-64. Нужны Docker Engine и Docker Compose v2. Исходный код, тесты и описание полей доступны в [main](https://github.com/armsmaster/cds-ticket/tree/main).
 
 ## Первый запуск
 
@@ -31,8 +31,8 @@ curl -fsS http://127.0.0.1:8080/api/health
 
 В списке образов проверьте префикс у всех трёх записей.
 
-- `edwardgordin/cds-ticket-api:1.0.0`
-- `edwardgordin/cds-ticket-web:1.0.0`
+- `edwardgordin/cds-ticket-api:1.0.1`
+- `edwardgordin/cds-ticket-web:1.0.1`
 - `library/postgres:17-alpine`
 
 Откройте [интерфейс](http://127.0.0.1:8080) на хосте. При смене `WEB_PORT` замените 8080 в адресах. Для удалённого доступа используйте SSH-туннель или внутренний HTTPS reverse proxy с контролем доступа. По умолчанию опубликован только веб-порт на 127.0.0.1. У API и PostgreSQL нет прямых портов на хосте.
