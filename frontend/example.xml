@@ -1,17 +1,99 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Report>
-  <Trade clearing="DEMO-002" trading="T-002" order="O-002"
-         date="2026-12-23" time="14:15:10" owner="АО «Демо Банк»" account="DEMO.002"
-         product="CDS" instrument="CDS X5-20.03.28" ticker="X5" side="Buy"
-         counterparty="НКО НКЦ (АО)" status="Active" event="No"
-         first="2026-12-20" start="2026-12-24" maturity="2028-03-20" termination="2028-04-03"
-         notional="12000000" currency="RUB" puf="0.0005" spread="0.0105"
-         premium="6000" rebate="-986.30" initial="5013.70" fee="-1200"/>
-  <Trade clearing="DEMO-001" trading="T-001" order="O-001"
-         date="2026-12-23" time="10:20:30" owner="АО «Демо Банк»" account="DEMO.001"
-         product="CDS" instrument="CDS FEES-20.12.27" ticker="FEES" side="Sell"
-         counterparty="НКО НКЦ (АО)" status="Active" event="No"
-         first="2026-12-20" start="2026-12-24" maturity="2027-12-20" termination="2028-01-03"
-         notional="10000000" currency="RUB" puf="0.0004" spread="0.0104"
-         premium="4000" rebate="-821.92" initial="3178.08" fee="-1000"/>
-</Report>
+<?xml version='1.0' encoding='UTF-8'?>
+<records>
+  <record>
+    <tradeId>Номер в клиринговой системе</tradeId>
+    <teTradeId>Номер в торговой системе</teTradeId>
+    <date>Дата регистрации</date>
+    <party_partyId__partyShortName>Владелец</party_partyId__partyShortName>
+    <productId>Продукт</productId>
+    <instrument>Инструмент</instrument>
+    <sideId>Направление</sideId>
+    <price>Цена</price>
+    <date1>Начало</date1>
+    <date2>Окончание</date2>
+    <amount1>Сумма 1</amount1>
+    <currency1Id>Валюта 1</currency1Id>
+    <time>Время регистрации</time>
+    <accountName>Счет</accountName>
+    <status>Статус</status>
+    <orderId>Ордер</orderId>
+    <premiumAmount>Сумма дополнительного платежа</premiumAmount>
+    <commission>Комиссии</commission>
+    <party_ccpId__partyShortName>Контрагент</party_ccpId__partyShortName>
+    <initialPoint>Премия (PUF)</initialPoint>
+    <referenceEntity_referenceEntityCode__code>Код КЛ</referenceEntity_referenceEntityCode__code>
+    <referenceEntityName>Название КЛ</referenceEntityName>
+    <nominal>Номинал</nominal>
+    <quotedSpread>Котируемый спред</quotedSpread>
+    <rebate>Сумма ребейта</rebate>
+    <upfrontPremium>Сумма премии</upfrontPremium>
+    <firstPeriodStartDate>Начало первого периода</firstPeriodStartDate>
+    <paymentAmount>Первоначальный платеж</paymentAmount>
+    <creditEventMode>Кредитное событие наступило</creditEventMode>
+    <tradeTerminationDate>Дата прекращения</tradeTerminationDate>
+  </record>
+  <record>
+    <tradeId>DEMO-002</tradeId>
+    <teTradeId>T-002</teTradeId>
+    <date>23.12.2026</date>
+    <party_partyId__partyShortName>АО «Демо Банк»</party_partyId__partyShortName>
+    <productId>CDS</productId>
+    <instrument>CDS X5-20.03.28</instrument>
+    <sideId>Buy</sideId>
+    <price>0.0005</price>
+    <date1>24.12.2026</date1>
+    <date2>20.03.2028</date2>
+    <amount1>12000000</amount1>
+    <currency1Id>RUB</currency1Id>
+    <time>14:15:10</time>
+    <accountName>DEMO.002</accountName>
+    <status>Сделка активна</status>
+    <orderId>O-002</orderId>
+    <premiumAmount/>
+    <commission>-1200</commission>
+    <party_ccpId__partyShortName>НКО НКЦ (АО)</party_ccpId__partyShortName>
+    <initialPoint>0.0005</initialPoint>
+    <referenceEntity_referenceEntityCode__code>INN_9722079341</referenceEntity_referenceEntityCode__code>
+    <referenceEntityName>X5</referenceEntityName>
+    <nominal>12000000</nominal>
+    <quotedSpread>0.0105</quotedSpread>
+    <rebate>-986.30</rebate>
+    <upfrontPremium>6000</upfrontPremium>
+    <firstPeriodStartDate>20.12.2026</firstPeriodStartDate>
+    <paymentAmount>5013.70</paymentAmount>
+    <creditEventMode>Нет</creditEventMode>
+    <tradeTerminationDate>03.04.2028</tradeTerminationDate>
+  </record>
+  <record>
+    <tradeId>DEMO-001</tradeId>
+    <teTradeId>T-001</teTradeId>
+    <date>23.12.2026</date>
+    <party_partyId__partyShortName>АО «Демо Банк»</party_partyId__partyShortName>
+    <productId>CDS</productId>
+    <instrument>CDS FEES-20.12.27</instrument>
+    <sideId>Sell</sideId>
+    <price>0.0004</price>
+    <date1>24.12.2026</date1>
+    <date2>20.12.2027</date2>
+    <amount1>10000000</amount1>
+    <currency1Id>RUB</currency1Id>
+    <time>10:20:30</time>
+    <accountName>DEMO.001</accountName>
+    <status>Сделка активна</status>
+    <orderId>O-001</orderId>
+    <premiumAmount/>
+    <commission>-1000</commission>
+    <party_ccpId__partyShortName>НКО НКЦ (АО)</party_ccpId__partyShortName>
+    <initialPoint>0.0004</initialPoint>
+    <referenceEntity_referenceEntityCode__code>INN_4716016979</referenceEntity_referenceEntityCode__code>
+    <referenceEntityName>FEES</referenceEntityName>
+    <nominal>10000000</nominal>
+    <quotedSpread>0.0104</quotedSpread>
+    <rebate>-821.92</rebate>
+    <upfrontPremium>4000</upfrontPremium>
+    <firstPeriodStartDate>20.12.2026</firstPeriodStartDate>
+    <paymentAmount>3178.08</paymentAmount>
+    <creditEventMode>Нет</creditEventMode>
+    <tradeTerminationDate>03.01.2028</tradeTerminationDate>
+  </record>
+</records>

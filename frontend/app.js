@@ -14,6 +14,14 @@ function rate(raw, shift) {
   const tail = fraction.slice(shift).replace(/0+$/, "");
   return (raw.startsWith("-") ? "−" : "") + whole + (tail ? "," + tail : "");
 }
+// Decimal strings keep the terminal quote exact even beyond Number precision.
+function spreadBps(raw) {
+  const [whole, fraction = ""] = raw.split(".");
+  const digits = fraction.padEnd(10, "0");
+  const rounded = BigInt(whole + digits.slice(0, 9)) + BigInt(digits[9] >= "5");
+  const scaled = rounded.toString().padStart(6, "0");
+  return scaled.slice(0, -5) + "," + scaled.slice(-5).replace(/0$/, "");
+}
 const download = id => "/api/tickets/" + id + "/download";
 let file, preview, archive, offset = 0, searchId = 0, busy = false;
 let selected = new Set();
@@ -193,7 +201,7 @@ function detail(item) {
     ["Позиция",t.side === "Sell" ? "Продажа защиты" : "Покупка защиты"],
     ["Срок",date(t.start) + " – " + date(t.maturity)],["Прекращение",date(t.termination)],
     ["Номинал",money(t.notional) + " ₽"],["Ставка", rate(t.coupon,2) + "% годовых"],
-    ["Спред",rate(t.spread,4) + " б.п."],["PUF",rate(t.puf,2) + "% · " + money(t.premium) + " ₽"],
+    ["Спред",spreadBps(t.spread) + " б.п."],["PUF",rate(t.puf,2) + "% · " + money(t.premium) + " ₽"],
     ["Ребейт",money(t.rebate) + " ₽"],["Первый платёж",money(t.initial) + " ₽"],["Комиссия",money(t.fee) + " ₽"]
   ];
   const schedule = t.flows.map(f => "<tr><td>" + date(f.raw) + "</td><td>" + date(f.due) +

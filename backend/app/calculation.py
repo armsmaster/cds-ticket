@@ -133,6 +133,9 @@ def calculate(row):
     require(ticker in ISSUERS, "Нет ставки для этого контрольного лица в справочнике НКЦ.")
     company, inn = ISSUERS[ticker]
     code = r.get("entity_code", inn).upper()
+    if code.startswith("INN_"):
+        require(code[4:] == inn, "ИНН не совпадает с тикером контрольного лица.")
+        code = inn
     if len(code) == 20:
         require(re.fullmatch(r"[0-9A-Z]{18}[0-9]{2}", code) and
                 int("".join(str(int(c, 36)) for c in code)) % 97 == 1, "Некорректный LEI.")

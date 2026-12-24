@@ -22,9 +22,25 @@ docker compose up -d --build --wait
 
 ## XML
 
-Поддерживаются XML-записи с атрибутами, дочерними элементами, полями `<Field name="…" value="…"/>` и таблицы Excel 2003 SpreadsheetML с заголовками по строкам или столбцам. Регистр, пробелы, подчёркивания и пространства имён игнорируются. Для начала используйте [пример](frontend/example.xml). Исходная схема выгрузки конкретного терминала требует сверки на реальном файле. Произвольные схемы FpML и двоичные XLS/XLSX не поддерживаются.
+Поддерживаются XML-записи с атрибутами, дочерними элементами, полями `<Field name="…" value="…"/>` и таблицы Excel 2003 SpreadsheetML с заголовками по строкам или столбцам. Регистр, пробелы, подчёркивания и пространства имён игнорируются. Для начала используйте [пример](frontend/example.xml). Произвольные схемы FpML и двоичные XLS/XLSX не поддерживаются.
 
-| Поля примера | Содержание |
+Выгрузки терминала читаются по записям `<record>`. Строка с названиями полей и продукты, отличные от CDS, пропускаются. Порядок столбцов произвольный. В [примере](frontend/example.xml) показан формат с вымышленными данными. Для него не нужны настройки `XML_ALIASES`.
+
+| Теги терминала | Поля приложения |
+| --- | --- |
+| `tradeId`, `teTradeId`, `orderId` | `clearing`, `trading`, `order` |
+| `party_partyId__partyShortName`, `accountName`, `party_ccpId__partyShortName` | `owner`, `account`, `counterparty` |
+| `productId`, `sideId`, `date1`, `date2` | `product`, `side`, `start`, `maturity` |
+| `currency1Id`, `nominal`, `commission` | `currency`, `notional`, `fee` |
+| `referenceEntityName`, `referenceEntity_referenceEntityCode__code` | `ticker`, `entity_code` (LEI, ИНН или ИНН с префиксом `INN_`) |
+| `quotedSpread`, `initialPoint`, `upfrontPremium`, `paymentAmount` | `spread`, `puf`, `premium`, `initial` |
+| `firstPeriodStartDate`, `tradeTerminationDate`, `creditEventMode` | `first`, `termination`, `event` |
+
+В выгрузке поле `premiumAmount` относится к отдельному дополнительному платежу. Оно не участвует в расчёте разовой премии CDS. В БД хранится исходное значение спреда в долях. В интерфейсе и Word он отображается в базисных пунктах с 4–5 знаками после запятой.
+
+Также поддерживается прямой ввод полей приложения, например в атрибутах `<Trade>`.
+
+| Поля приложения | Содержание |
 | --- | --- |
 | `clearing`, `trading`, `order` | Номера в клиринговой системе, в торговой системе и номер заявки |
 | `date`, `time` | Регистрация, московское время ЧЧ:ММ:СС. Вместо двух полей допустим `timestamp`. |

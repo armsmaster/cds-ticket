@@ -2,7 +2,7 @@ import os
 import re
 from copy import deepcopy
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -22,6 +22,12 @@ def fraction(value, scale, digits):
     v = Decimal(value) * scale
     places = max(digits, -v.normalize().as_tuple().exponent)
     return f"{v:.{places}f}".replace(".", ",").replace("-", "−")
+
+
+def spread_bps(value):
+    # Round only the printed figure. Preserve the source quote in the archive.
+    bps = (Decimal(value) * 10000).quantize(Decimal("0.00001"), rounding=ROUND_HALF_UP)
+    return fraction(bps, 1, 4)
 
 
 def days(count):
@@ -93,7 +99,7 @@ def context(t, number, portfolio, dealer):
         nominal=f"{rub(t['notional'])} руб.", currency=" (RUB)",
         premium_label="Премия к получению" if sell else "Премия к уплате",
         fixed=f"{fraction(t['coupon'],100,2)}% годовых ({fraction(t['coupon'],10000,0)} б.п.)",
-        spread=f"{fraction(t['spread'],10000,4)} б.п.",
+        spread=f"{spread_bps(t['spread'])} б.п.",
         puf=f"{fraction(t['puf'],100,2)}% от номинала ({rub(t['premium'])} руб.)",
         rebate=rebate, initial_text=f"{ds(t['start'])} {payment}", initial_amount=f"{rub(abs(initial))} руб.",
         fee=f"{rub(t['fee'])} руб.", heading="Плановые поступления премии от НКЦ" if sell else "Плановые платежи премии в НКЦ",

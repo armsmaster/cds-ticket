@@ -8,35 +8,35 @@ from lxml import etree as ET
 MAX_ROWS = 500
 ALIASES = {
     "clearing": "Номер в клиринговой системе|Клиринговый номер|clearingNumber|clearingTradeId|clearingId|clearTradeNo|clearingDealId|tradeId|tradeNo|dealId|tradeNumber|ccpTradeId",
-    "trading": "Номер в торговой системе|tradingNumber|tradingTradeId|tradingId|exchangeTradeId|tradingSystemTradeId|tradeIdTS|tsTradeId|tradeNoTS|externalTradeId|exchangeTradeNo",
+    "trading": "Номер в торговой системе|teTradeId|tradingNumber|tradingTradeId|tradingId|exchangeTradeId|tradingSystemTradeId|tradeIdTS|tsTradeId|tradeNoTS|externalTradeId|exchangeTradeNo",
     "date": "Дата регистрации|registrationDate|tradeDate|regDate|dealDate",
     "time": "Время регистрации|registrationTime|tradeTime|regTime|dealTime",
     "timestamp": "registeredAt|registrationDateTime|tradeDateTime|registrationTimestamp",
-    "account": "Счет|accountId|tradeAccount|tradingAccount|accountCode",
-    "owner": "Владелец|ownerName|partyName",
-    "counterparty": "Контрагент|counterpartyName",
+    "account": "Счет|accountName|accountId|tradeAccount|tradingAccount|accountCode",
+    "owner": "Владелец|party_partyId__partyShortName|ownerName|partyName",
+    "counterparty": "Контрагент|party_ccpId__partyShortName|counterpartyName",
     "order": "Ордер|Номер заявки|orderId|orderNumber|orderNo|orderNum",
-    "product": "Продукт|productType|productName",
+    "product": "Продукт|productId|productType|productName",
     "instrument": "Инструмент|instrumentName|securityId|instrumentCode|shortName",
-    "side": "Направление|direction|buySell|tradeDirection|buySellIndicator",
-    "start": "Начало|startDate|effectiveDate|valueDate|tradeStartDate",
-    "maturity": "Окончание|endDate|maturityDate|tradeEndDate|scheduledTerminationDate",
+    "side": "Направление|sideId|direction|buySell|tradeDirection|buySellIndicator",
+    "start": "Начало|date1|startDate|effectiveDate|valueDate|tradeStartDate",
+    "maturity": "Окончание|date2|endDate|maturityDate|tradeEndDate|scheduledTerminationDate",
     "termination": "Дата прекращения|terminationDate|tradeTerminationDate",
     "first": "Начало первого периода|firstPeriodStart|firstPeriodStartDate|firstAccrualDate|firstPeriodDate|firstCouponPeriodStartDate",
-    "currency": "Валюта 1|currency1|ccy1|ccy|notionalCurrency|amount1Currency",
+    "currency": "Валюта 1|currency1Id|currency1|ccy1|ccy|notionalCurrency|amount1Currency",
     "notional": "Номинал|nominal|notionalAmount|principal|nominalAmount",
     "amount1": "Сумма 1|sum1",
     "price": "Цена",
-    "puf": "Премия (PUF)|pointsUpfront|upfrontRate|premiumRate|cdsPuf",
+    "puf": "Премия (PUF)|initialPoint|pointsUpfront|upfrontRate|premiumRate|cdsPuf",
     "spread": "Котируемый спред|quotedSpread|creditSpread|cdsSpread",
-    "premium": "Сумма премии|premiumAmount|upfrontAmount|upfrontPaymentAmount|pufAmount",
+    "premium": "Сумма премии|upfrontPremium|premiumAmount|upfrontAmount|upfrontPaymentAmount|pufAmount",
     "rebate": "Сумма ребейта|rebateAmount|accrualRebate",
-    "initial": "Первоначальный платеж|initialPayment|initialPaymentAmount|initialAmount",
+    "initial": "Первоначальный платеж|paymentAmount|initialPayment|initialPaymentAmount|initialAmount",
     "fee": "Комиссии|Комиссия|commission|commissions|fees|commissionAmount|feeAmount|totalFee",
-    "entity_code": "Код КЛ|lei|inn|referenceEntityId|referenceEntityCode|referenceEntityLEI|refEntityCode|entityId",
+    "entity_code": "Код КЛ|referenceEntity_referenceEntityCode__code|lei|inn|referenceEntityId|referenceEntityCode|referenceEntityLEI|refEntityCode|entityId",
     "ticker": "Название КЛ|symbol|referenceEntityName|referenceEntityTicker|refEntityName|entityName",
     "status": "Статус|tradeStatus|dealStatus",
-    "event": "Кредитное событие наступило|creditEventOccurred|isCreditEvent|hasCreditEvent",
+    "event": "Кредитное событие наступило|creditEventMode|creditEventOccurred|isCreditEvent|hasCreditEvent",
     "coupon": "Фиксированная ставка|fixedRate|couponRate|standardSpread",
 }
 
@@ -134,8 +134,15 @@ def records(root):
                     pairs.extend((yield from visit(child, level + 1)))
             else:
                 pairs.extend((yield from visit(child, level + 1)))
+        tag = key(node.tag)
+        if tag == "record":
+            # In terminal exports premiumAmount is an extra payment, independent
+            # of the CDS upfrontPremium. Keep the legacy alias for other formats.
+            tags = {key(k) for k, _ in pairs}
+            if tags & {"tetradeid", "initialpoint", "upfrontpremium", "productid"}:
+                pairs = [(k, v) for k, v in pairs if key(k) != "premiumamount"]
         row = fields(pairs)
-        if "clearing" in row or (key(node.tag) in {"trade", "position", "deal", "row", "cdstrade"}
+        if "clearing" in row or (tag in {"record", "trade", "position", "deal", "row", "cdstrade"}
                                  and ("product" in row or len(row) >= 3)):
             yield row
             return []
@@ -157,6 +164,10 @@ def parse(data):
         raise ValueError("В отчёте слишком много элементов. Разделите файл.")
     result = []
     for row in records(root):
+        # A terminal export can include a record of column captions.
+        if (key(row.get("clearing", "")) == "номервклиринговойсистеме"
+                and key(row.get("trading", "")) == "номервторговойсистеме"):
+            continue
         if row.get("product", "").upper() not in {"", "CDS", "CREDITDEFAULTSWAP"}:
             continue
         if not ("product" in row or row.get("instrument", "").upper().startswith("CDS")
