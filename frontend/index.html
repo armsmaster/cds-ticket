@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>Тикеты CDS</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.4 9a2.65 2.65 0 1 1 4.4 2.2c-1.1.8-1.8 1.2-1.8 2.5m0 3.1v.1"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.8"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="archive" viewBox="0 0 24 24"><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M3 4h18v5H3zm6 9h6"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2457e6"/><path d="M8 12l10-5 10 5-10 5z" fill="white"/><path d="m8 16 10 5 10-5v4l-10 5-10-5z" fill="#becfff"/><path d="m8 23 10 5 10-5" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>CDS Desk</div>
+  <span class="market">Рынок СПФИ</span>
+  <span id="status" role="status">Подключение</span>
+  <button id="helpBtn" class="plain"><svg><use href="#help"/></svg>Справка</button>
+</div></header>
+<main class="wrap">
+  <div class="title"><h1>Тикеты CDS</h1><a class="link" href="/example.xml" download><svg><use href="#download"/></svg>Пример XML</a></div>
+  <section class="upload card" id="importBox">
+    <input id="fileInput" type="file" accept=".xml,application/xml,text/xml" hidden>
+    <button id="drop" class="drop">
+      <svg class="art" aria-hidden="true" width="104" height="78" viewBox="0 0 104 78" fill="none">
+        <ellipse cx="51" cy="69" rx="43" ry="5" fill="#dfe8ff"/>
+        <g transform="rotate(-12 52 40)"><rect x="24" y="9" width="45" height="57" rx="5" fill="#b3c8ff" stroke="#91afff"/></g>
+        <path d="M41 4h24l15 15v42a5 5 0 0 1-5 5H41a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z" fill="white" stroke="#799aff" stroke-width="1.5"/>
+        <path d="M65 4v11a4 4 0 0 0 4 4h11" fill="#dae5ff" stroke="#799aff" stroke-width="1.5"/>
+        <path d="M45 17h11M45 24h17M45 53h17" stroke="#b9cbf9" stroke-width="2.7" stroke-linecap="round"/>
+        <rect x="30" y="30" width="43" height="17" rx="4" fill="#2457e6"/>
+        <text x="51.5" y="42" font-size="11" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" letter-spacing="1">XML</text>
+        <circle cx="79" cy="55" r="13" fill="#2457e6" stroke="#f5f8ff" stroke-width="3"/>
+        <path d="M79 61V49m-5 5 5-5 5 5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+      <span class="dropcopy"><strong>Перетащите XML-файл сюда</strong><small>Отчёт по сделкам до 20 МБ</small></span>
+      <span class="btn primary"><svg><use href="#upload"/></svg>Выбрать файл</span>
+    </button>
+    <div id="loaded" hidden><svg><use href="#file"/></svg><div><b id="fileName"></b><small id="fileDesc"></small></div><button class="icon" id="clear" aria-label="Убрать файл"><svg><use href="#close"/></svg></button></div>
+    <div class="params">
+      <h2>Реквизиты тикета</h2>
+      <label>Портфель<input id="portfolio" maxlength="20" autocomplete="off" placeholder="Код портфеля"></label>
+      <label>Дилер<input id="dealer" maxlength="20" autocomplete="off" placeholder="Код дилера"></label>
+    </div>
+  </section>
+  <div id="notice" role="alert" hidden></div>
+  <section id="review" class="card" hidden>
+    <div class="sectionHead"><h2>Проверка сделок <span class="count" id="found"></span></h2>
+      <button id="issue" class="primary"><svg><use href="#file"/></svg><span></span></button></div>
+    <div id="issues"></div>
+    <div id="previewTable"></div>
+    <p class="note">Нажмите на сделку, чтобы сверить график с календарём НКЦ. Суммы указаны со стороны владельца счёта.</p>
+  </section>
+  <section id="success" class="card" hidden><div><h2 id="result"></h2><small>Документы сохранены в архиве</small></div><a id="bundle" class="btn primary"><svg><use href="#download"/></svg><span></span></a></section>
+  <section class="card" id="history">
+    <div class="sectionHead"><h2>Архив тикетов <span id="count" class="count">0</span></h2>
+      <label class="search"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="Номер, тикер или эмитент" aria-label="Поиск в архиве" maxlength="100"></label>
+    </div>
+    <div id="historyTable"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="circle"><svg><use href="#archive"/></svg></div>
+      <strong id="emptyTitle"></strong><small id="emptyText"></small>
+      <button class="link" id="resetSearch" hidden>Сбросить поиск</button>
+    </div>
+    <div class="pager" id="pages" hidden><button id="prev">Назад</button><span></span><button id="next">Далее</button></div>
+  </section>
+</main>
+<dialog id="drawer"><div class="dialogHead"><h2 id="subject"></h2><button class="icon" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div><div id="detail"></div></dialog>
+<dialog id="guide"><div class="dialogHead"><h2>Как выпустить тикеты</h2><button class="icon" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <div class="content">
+    <h3>1. Загрузите XML</h3><p>Один файл может содержать до 500 сделок. Импортируются только сделки CDS. <a href="/example.xml" download>Скачать пример</a></p>
+    <h3>2. Проверьте реквизиты и график</h3><p>Укажите портфель и дилера. Нажмите на строку сделки, чтобы открыть детали. В графике учтены выходные и настроенные исключения. Сверьте плановые даты с <a href="https://www.nationalclearingcentre.ru/rates/settleDates" target="_blank" rel="noreferrer">календарём НКЦ</a>.</p>
+    <h3>3. Создайте документы</h3><p>Внутри одной загрузки номера присваиваются по времени регистрации. По каждому клиринговому номеру создаётся один тикет. При изменении данных исходный документ остаётся в архиве.</p>
+    <h3>4. Скачайте тикеты</h3><p>Сразу после выпуска доступен Word или ZIP с несколькими файлами. Любой сохранённый документ можно снова скачать из архива.</p>
+  </div>
+</dialog>
+</body>
+</html>

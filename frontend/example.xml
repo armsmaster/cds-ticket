@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report>
+  <Trade clearing="DEMO-002" trading="T-002" order="O-002"
+         date="2026-12-23" time="14:15:10" owner="АО «Демо Банк»" account="DEMO.002"
+         product="CDS" instrument="CDS X5-20.03.28" ticker="X5" side="Buy"
+         counterparty="НКО НКЦ (АО)" status="Active" event="No"
+         first="2026-12-20" start="2026-12-24" maturity="2028-03-20" termination="2028-04-03"
+         notional="12000000" currency="RUB" puf="0.0005" spread="0.0105"
+         premium="6000" rebate="-986.30" initial="5013.70" fee="-1200"/>
+  <Trade clearing="DEMO-001" trading="T-001" order="O-001"
+         date="2026-12-23" time="10:20:30" owner="АО «Демо Банк»" account="DEMO.001"
+         product="CDS" instrument="CDS FEES-20.12.27" ticker="FEES" side="Sell"
+         counterparty="НКО НКЦ (АО)" status="Active" event="No"
+         first="2026-12-20" start="2026-12-24" maturity="2027-12-20" termination="2028-01-03"
+         notional="10000000" currency="RUB" puf="0.0004" spread="0.0104"
+         premium="4000" rebate="-821.92" initial="3178.08" fee="-1000"/>
+</Report>
